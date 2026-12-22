@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 $root = dirname(__DIR__);
 
-require $root . '/src/Core/helpers.php';
+require_once $root . '/src/Core/helpers.php';
 
 spl_autoload_register(function (string $class) use ($root) {
     $prefix = 'App\\';
