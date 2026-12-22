@@ -1,0 +1,20 @@
+/* RTL overrides */
+body { direction: rtl; }
+.brand-mark { margin-left: 0; }
+.nav-dropdown-link:hover { transform: translateX(-4px); }
+.service-card:hover .service-card-link svg,
+.project-card:hover .project-card-arrow { transform: translateX(-4px); }
+.breadcrumb .sep { transform: scaleX(-1); display: inline-block; }
+.choice-card-check::after { margin-top: -2px; }
+.search-input { background-position: left 14px center; }
+.hero-overlay {
+  background:
+    linear-gradient(270deg, rgba(16,26,23,0.82) 0%, rgba(16,26,23,0.58) 45%, rgba(16,26,23,0.28) 100%),
+    linear-gradient(180deg, rgba(16,26,23,0.25) 0%, rgba(16,26,23,0.10) 40%, rgba(16,26,23,0.55) 100%);
+}
+.page-hero-overlay {
+  background: linear-gradient(270deg, rgba(16,26,23,0.88) 0%, rgba(16,26,23,0.65) 100%);
+}
+@media (max-width: 980px) {
+  .intro-media-accent { right: auto; left: 16px; }
+}
