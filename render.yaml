@@ -3,7 +3,7 @@ services:
     name: atelier-bati
     runtime: docker
     plan: free
-    dockerCommand: php scripts/migrate.php && (php scripts/seed.php || true) && echo "Starting PHP server on port ${PORT:-10000}" && exec php -S 0.0.0.0:${PORT:-10000} -t public
+    dockerCommand: sh scripts/start.sh
     envVars:
       - key: APP_ENV
         value: production
