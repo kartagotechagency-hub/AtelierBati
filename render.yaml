@@ -1,0 +1,45 @@
+services:
+  - type: web
+    name: atelier-bati
+    runtime: docker
+    plan: free
+    dockerCommand: sh -c "php scripts/migrate.php && (php scripts/seed.php || true) && php -S 0.0.0.0:${PORT:-10000} -t public"
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        generateValue: true
+      - key: APP_TIMEZONE
+        value: Africa/Tunis
+      - key: DEFAULT_LOCALE
+        value: fr
+      - key: SUPPORTED_LOCALES
+        value: fr,ar,en
+      - key: DB_HOST
+        fromDatabase:
+          name: atelier-bati-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: atelier-bati-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: atelier-bati-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: atelier-bati-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: atelier-bati-db
+          property: password
+
+databases:
+  - name: atelier-bati-db
+    plan: free
+    databaseName: atelier_bati
+    user: atelier
